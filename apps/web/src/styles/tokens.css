@@ -1,0 +1,30 @@
+:root {
+  /* Surfaces */
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-hover: #f5f5f5;
+
+  /* Text */
+  --text-primary: #171717;
+  --text-muted: #737373;
+
+  /* Borders */
+  --border-subtle: #e5e5e5;
+  --border-strong: #d4d4d4;
+
+  /* Single Accent Blue */
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-primary-fg: #ffffff;
+
+  /* Availability Indicator ONLY */
+  --status-available: #16a34a;
+  --status-available-bg: #f0fdf4;
+  --status-available-border: #bbf7d0;
+
+  /* Layout & Geometry */
+  --max-content-width: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+}

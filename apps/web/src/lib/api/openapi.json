@@ -1,0 +1,157 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DomainRadar API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "tags": ["ops"],
+        "summary": "Healthz",
+        "description": "Process liveness probe.",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "tags": ["ops"],
+        "summary": "Readyz",
+        "description": "Dependency readiness probe checking Postgres and both Redis instances.",
+        "operationId": "readyz_readyz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "tags": ["meta"],
+        "summary": "Get Meta",
+        "description": "Return runtime branding, demo/live indicator, and gated navigation flags.",
+        "operationId": "get_meta_api_v1_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": ["status"],
+        "title": "HealthResponse"
+      },
+      "MetaResponse": {
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "title": "App Name"
+          },
+          "app_tagline": {
+            "type": "string",
+            "title": "App Tagline"
+          },
+          "app_mode": {
+            "type": "string",
+            "enum": ["demo", "live"],
+            "title": "App Mode"
+          },
+          "has_trending": {
+            "type": "boolean",
+            "title": "Has Trending"
+          },
+          "has_auctions": {
+            "type": "boolean",
+            "title": "Has Auctions"
+          },
+          "active_providers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Active Providers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "app_name",
+          "app_tagline",
+          "app_mode",
+          "has_trending",
+          "has_auctions",
+          "active_providers"
+        ],
+        "title": "MetaResponse"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["ready", "degraded"],
+            "title": "Status"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": ["ok", "error"]
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": ["status", "checks"],
+        "title": "ReadinessResponse"
+      }
+    }
+  }
+}
