@@ -1,11 +1,14 @@
 """CLI entrypoint for OpenAPI export, config checks, and demo seeding."""
 
 import argparse
+import asyncio
 import json
 from pathlib import Path
 
 from app.api.main import create_app
+from app.composition import build_container
 from app.infrastructure.settings import get_settings
+from app.seed import seed_demo_catalog
 
 
 def _export_openapi(out_path: Path) -> None:
@@ -13,6 +16,18 @@ def _export_openapi(out_path: Path) -> None:
     schema = app.openapi()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(schema, indent=2) + "\n", encoding="utf-8")
+
+
+async def _run_seed_demo() -> None:
+    settings = get_settings()
+    if settings.APP_MODE != "demo":
+        raise SystemExit("Refusing to seed demo data when APP_MODE != demo.")
+    container = build_container(settings, use_null_pool=True)
+    try:
+        summary = await seed_demo_catalog(container.session_factory)
+        print(f"Demo seed complete: {summary}")
+    finally:
+        await container.close()
 
 
 def main() -> None:
@@ -23,7 +38,7 @@ def main() -> None:
     export_parser.add_argument("--out", type=Path, required=True)
 
     subparsers.add_parser("check-config", help="Validate environment settings.")
-    subparsers.add_parser("seed-demo", help="Seed deterministic demo data (implemented in M1).")
+    subparsers.add_parser("seed-demo", help="Seed deterministic demo data (APP_MODE=demo).")
 
     args = parser.parse_args()
     if args.command == "export-openapi":
@@ -35,7 +50,7 @@ def main() -> None:
             f"mode={settings.APP_MODE} env={settings.ENVIRONMENT}"
         )
     elif args.command == "seed-demo":
-        raise SystemExit("seed-demo will be implemented in M1.")
+        asyncio.run(_run_seed_demo())
 
 
 if __name__ == "__main__":

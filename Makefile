@@ -13,6 +13,9 @@ dev: up
 migrate:
 	cd apps/api && uv run alembic upgrade head
 
+seed-demo:
+	cd apps/api && uv run python -m app.cli seed-demo
+
 gen-client:
 	cd apps/api && uv run python -m app.cli export-openapi --out ../web/src/lib/api/openapi.json
 	pnpm --filter web exec openapi-typescript src/lib/api/openapi.json -o src/lib/api/schema.d.ts

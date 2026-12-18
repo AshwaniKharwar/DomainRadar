@@ -13,6 +13,8 @@ from app.api.middleware import CorrelationIdMiddleware
 from app.composition import build_container
 from app.infrastructure.logging import configure_logging
 from app.infrastructure.settings import Settings, get_settings
+from app.modules.domains.api import router as domains_router
+from app.modules.pricing.api import router as pricing_router
 
 logger = structlog.get_logger(__name__)
 
@@ -52,6 +54,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
     app.include_router(health_router)
     app.include_router(meta_router)
+    app.include_router(domains_router)
+    app.include_router(pricing_router)
 
     return app
 

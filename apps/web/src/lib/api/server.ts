@@ -1,6 +1,16 @@
 import createClient from "openapi-fetch";
 import { cookies } from "next/headers";
 import type { components, paths } from "./schema";
+import type {
+  CatalogStats,
+  DomainDetail,
+  FeedPage,
+  IndustryDetail,
+  IndustrySummary,
+  PriceComparison,
+  RegistrarSummary,
+  SearchResult,
+} from "./types";
 import { PUBLIC_BRAND_NAME } from "../config";
 
 export type AppMeta = components["schemas"]["MetaResponse"];
@@ -41,5 +51,149 @@ export async function fetchAppMeta(): Promise<AppMeta> {
     return data;
   } catch {
     return fallback;
+  }
+}
+
+export async function fetchCatalogStats(): Promise<CatalogStats | null> {
+  try {
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/stats", {
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return null;
+    }
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export type DomainsQueryParams =
+  paths["/api/v1/domains"]["get"]["parameters"]["query"];
+
+export async function fetchDomainsFeed(
+  query: DomainsQueryParams,
+): Promise<FeedPage | null> {
+  try {
+    const cleanQuery = query
+      ? (Object.fromEntries(
+          Object.entries(query).filter(([, v]) => v !== undefined),
+        ) as DomainsQueryParams)
+      : undefined;
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/domains", {
+      params: { query: cleanQuery },
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return null;
+    }
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchDomainDetail(
+  name: string,
+): Promise<DomainDetail | null> {
+  try {
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/domains/{name}", {
+      params: { path: { name } },
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return null;
+    }
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchIndustries(): Promise<IndustrySummary[]> {
+  try {
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/industries", {
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return [];
+    }
+    return data;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchIndustryDetail(
+  slug: string,
+): Promise<IndustryDetail | null> {
+  try {
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/industries/{slug}", {
+      params: { path: { slug } },
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return null;
+    }
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchRegistrars(): Promise<RegistrarSummary[]> {
+  try {
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/registrars", {
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return [];
+    }
+    return data;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchExtensionPrices(
+  tld?: string,
+): Promise<PriceComparison[]> {
+  try {
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/prices/extensions", {
+      params: { query: tld ? { tld } : undefined },
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return [];
+    }
+    return data;
+  } catch {
+    return [];
+  }
+}
+
+export async function searchDomainsServer(
+  q: string,
+  tld?: string,
+): Promise<SearchResult | null> {
+  try {
+    const client = await createServerApiClient();
+    const { data, error } = await client.GET("/api/v1/search", {
+      params: { query: { q, tld } },
+      cache: "no-store",
+    });
+    if (error || !data) {
+      return null;
+    }
+    return data;
+  } catch {
+    return null;
   }
 }

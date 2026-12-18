@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "arch-check": "depcruise src --config .dependency-cruiser.cjs",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "gen-client": "openapi-typescript src/lib/api/openapi.json -o src/lib/api/schema.d.ts"
   },
   "dependencies": {
@@ -23,7 +24,9 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.0.9",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.2.0",

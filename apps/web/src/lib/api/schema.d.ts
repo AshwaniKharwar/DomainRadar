@@ -64,10 +64,387 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/domains": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Domains */
+    get: operations["list_domains_api_v1_domains_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/domains/{name}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Domain Detail */
+    get: operations["get_domain_detail_api_v1_domains__name__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/domains/{name}/availability": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Domain Availability */
+    get: operations["get_domain_availability_api_v1_domains__name__availability_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/domains/{name}/prices": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Domain Prices */
+    get: operations["get_domain_prices_api_v1_domains__name__prices_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/search": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Search Domains */
+    get: operations["search_domains_api_v1_search_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/industries": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Industries */
+    get: operations["list_industries_api_v1_industries_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/industries/{slug}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Industry Detail */
+    get: operations["get_industry_detail_api_v1_industries__slug__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/stats": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Catalog Stats */
+    get: operations["get_catalog_stats_api_v1_stats_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/registrars": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Registrars */
+    get: operations["list_registrars_api_v1_registrars_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/prices/extensions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List Extension Prices */
+    get: operations["list_extension_prices_api_v1_prices_extensions_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    /** AvailabilitySnapshotSchema */
+    AvailabilitySnapshotSchema: {
+      /** Domain Name */
+      domain_name: string;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "available" | "taken" | "premium" | "unknown" | "unverified";
+      /** Source */
+      source: string;
+      /** Checked At */
+      checked_at: string | null;
+      /** Is Demo */
+      is_demo: boolean;
+    };
+    /** CatalogStatsSchema */
+    CatalogStatsSchema: {
+      /** Available Domains */
+      available_domains: number;
+      /** Industries Covered */
+      industries_covered: number;
+      /** Registrars Compared */
+      registrars_compared: number;
+      /** Last Updated At */
+      last_updated_at: string | null;
+      /** Is Demo */
+      is_demo: boolean;
+    };
+    /** DomainDetailSchema */
+    DomainDetailSchema: {
+      domain: components["schemas"]["DomainFeedItemSchema"];
+      /** Summary */
+      summary: string | null;
+      /** Pronunciation Guide */
+      pronunciation_guide: string | null;
+      /** Use Cases */
+      use_cases: string[];
+      /** Keywords */
+      keywords: string[];
+      score: components["schemas"]["DomainScoreSchema"] | null;
+      price_comparison:
+        components["schemas"]["DomainPriceComparisonSchema"] | null;
+      /** Similar Domains */
+      similar_domains: components["schemas"]["DomainFeedItemSchema"][];
+    };
+    /** DomainFeedItemSchema */
+    DomainFeedItemSchema: {
+      /** Id */
+      id: number;
+      /** Name */
+      name: string;
+      /** Sld */
+      sld: string;
+      /** Tld */
+      tld: string;
+      /** Length */
+      length: number;
+      /** Word Count */
+      word_count: number;
+      /** Has Numbers */
+      has_numbers: boolean;
+      /** Has Hyphens */
+      has_hyphens: boolean;
+      /** Industries */
+      industries: string[];
+      /** Industry Slugs */
+      industry_slugs: string[];
+      /** Score Total */
+      score_total: number | null;
+      /** Score Label */
+      score_label: string | null;
+      /**
+       * Availability Status
+       * @enum {string}
+       */
+      availability_status:
+        "available" | "taken" | "premium" | "unknown" | "unverified";
+      /** Availability Checked At */
+      availability_checked_at: string | null;
+      /** Availability Source */
+      availability_source: string | null;
+      /** Best Reg Price Usd */
+      best_reg_price_usd: number | null;
+      /** Best Renew Price Usd */
+      best_renew_price_usd: number | null;
+      /** Best Three Year Cost Usd */
+      best_three_year_cost_usd: number | null;
+      /** Cheapest Registrar Slug */
+      cheapest_registrar_slug: string | null;
+      /** Cheapest Registrar Name */
+      cheapest_registrar_name: string | null;
+      /** Is Premium */
+      is_premium: boolean;
+      /** Is Featured */
+      is_featured: boolean;
+      /** Is Demo */
+      is_demo: boolean;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+    };
+    /** DomainPriceComparisonSchema */
+    DomainPriceComparisonSchema: {
+      /** Target */
+      target: string;
+      /** Currency */
+      currency: string;
+      /** Quotes */
+      quotes: components["schemas"]["DomainRegistrarQuoteSchema"][];
+      /** Cheapest Reg Slug */
+      cheapest_reg_slug: string | null;
+      /** Cheapest Renew Slug */
+      cheapest_renew_slug: string | null;
+      /** Best Three Year Slug */
+      best_three_year_slug: string | null;
+    };
+    /** DomainRegistrarQuoteSchema */
+    DomainRegistrarQuoteSchema: {
+      /** Registrar Slug */
+      registrar_slug: string;
+      /** Registrar Name */
+      registrar_name: string;
+      /** Tld */
+      tld: string;
+      /** Registration Price */
+      registration_price: number | null;
+      /** Renewal Price */
+      renewal_price: number | null;
+      /** Transfer Price */
+      transfer_price: number | null;
+      /** Three Year Cost */
+      three_year_cost: number | null;
+      /** Currency */
+      currency: string;
+      /** Min Years */
+      min_years: number;
+      /** Is Premium */
+      is_premium: boolean;
+      /** Is Promo */
+      is_promo: boolean;
+      /** Promo Note */
+      promo_note: string | null;
+      /** Features */
+      features: string[];
+      /** Source */
+      source: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Is Demo */
+      is_demo: boolean;
+    };
+    /** DomainScoreSchema */
+    DomainScoreSchema: {
+      /** Total */
+      total: number;
+      /** Label */
+      label: string;
+      /** Weights Version */
+      weights_version: string;
+      /** Model */
+      model: string;
+      /** Prompt Version */
+      prompt_version: string;
+      /** Trend Active */
+      trend_active: boolean;
+      /** Factors */
+      factors: components["schemas"]["FactorScoreSchema"][];
+    };
+    /** FactorScoreSchema */
+    FactorScoreSchema: {
+      /** Key */
+      key: string;
+      /** Label */
+      label: string;
+      /** Raw Score */
+      raw_score: number | null;
+      /** Base Weight */
+      base_weight: number;
+      /** Effective Weight */
+      effective_weight: number;
+      /** Weighted Contribution */
+      weighted_contribution: number;
+      /** Method */
+      method: string;
+    };
+    /** FeedPageSchema */
+    FeedPageSchema: {
+      /** Items */
+      items: components["schemas"]["DomainFeedItemSchema"][];
+      /** Next Cursor */
+      next_cursor: string | null;
+      /** Has More */
+      has_more: boolean;
+      /** Limit */
+      limit: number;
+    };
+    /** HTTPValidationError */
+    HTTPValidationError: {
+      /** Detail */
+      detail?: components["schemas"]["ValidationError"][];
+    };
     /** HealthResponse */
     HealthResponse: {
       /**
@@ -75,6 +452,39 @@ export interface components {
        * @constant
        */
       status: "ok";
+    };
+    /** IndustryDetailSchema */
+    IndustryDetailSchema: {
+      industry: components["schemas"]["IndustrySummarySchema"];
+      /** Top Keywords */
+      top_keywords: string[];
+      /** Relevant Extensions */
+      relevant_extensions: string[];
+      /** Related Industries */
+      related_industries: components["schemas"]["IndustrySummarySchema"][];
+      /** Top Domains */
+      top_domains: components["schemas"]["DomainFeedItemSchema"][];
+      /** Newest Domains */
+      newest_domains: components["schemas"]["DomainFeedItemSchema"][];
+      /** Short Domains */
+      short_domains: components["schemas"]["DomainFeedItemSchema"][];
+      /** Affordable Domains */
+      affordable_domains: components["schemas"]["DomainFeedItemSchema"][];
+    };
+    /** IndustrySummarySchema */
+    IndustrySummarySchema: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Description */
+      description: string;
+      /** Verified Domain Count */
+      verified_domain_count: number;
+      /** Min Index Domains */
+      min_index_domains: number;
+      /** Last Verified At */
+      last_verified_at: string | null;
     };
     /** MetaResponse */
     MetaResponse: {
@@ -94,6 +504,21 @@ export interface components {
       /** Active Providers */
       active_providers: string[];
     };
+    /** PriceComparisonSchema */
+    PriceComparisonSchema: {
+      /** Target */
+      target: string;
+      /** Currency */
+      currency: string;
+      /** Quotes */
+      quotes: components["schemas"]["RegistrarQuoteSchema"][];
+      /** Cheapest Reg Slug */
+      cheapest_reg_slug: string | null;
+      /** Cheapest Renew Slug */
+      cheapest_renew_slug: string | null;
+      /** Best Three Year Slug */
+      best_three_year_slug: string | null;
+    };
     /** ReadinessResponse */
     ReadinessResponse: {
       /**
@@ -105,6 +530,122 @@ export interface components {
       checks: {
         [key: string]: "ok" | "error";
       };
+    };
+    /** RegistrarQuoteSchema */
+    RegistrarQuoteSchema: {
+      /** Registrar Slug */
+      registrar_slug: string;
+      /** Registrar Name */
+      registrar_name: string;
+      /** Tld */
+      tld: string;
+      /** Registration Price */
+      registration_price: number | null;
+      /** Renewal Price */
+      renewal_price: number | null;
+      /** Transfer Price */
+      transfer_price: number | null;
+      /** Three Year Cost */
+      three_year_cost: number | null;
+      /** Currency */
+      currency: string;
+      /** Min Years */
+      min_years: number;
+      /** Is Premium */
+      is_premium: boolean;
+      /** Is Promo */
+      is_promo: boolean;
+      /** Promo Note */
+      promo_note: string | null;
+      /** Features */
+      features: string[];
+      /** Source */
+      source: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Is Demo */
+      is_demo: boolean;
+    };
+    /** RegistrarSchema */
+    RegistrarSchema: {
+      /** Slug */
+      slug: string;
+      /** Name */
+      name: string;
+      /** Website Url */
+      website_url: string;
+      /** Pricing Source Label */
+      pricing_source_label: string;
+      /** Supported Tlds */
+      supported_tlds: string[];
+      /** Verified Features */
+      verified_features: string[];
+      /** Is Demo */
+      is_demo: boolean;
+      /** Active */
+      active: boolean;
+    };
+    /** SearchCandidateSchema */
+    SearchCandidateSchema: {
+      /** Name */
+      name: string;
+      /** Sld */
+      sld: string;
+      /** Tld */
+      tld: string;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "available" | "taken" | "premium" | "unknown" | "unverified";
+      /** Source */
+      source: string;
+      /** Checked At */
+      checked_at: string | null;
+      /** In Catalog */
+      in_catalog: boolean;
+      /** Score Total */
+      score_total: number | null;
+      /** Best Reg Price Usd */
+      best_reg_price_usd: number | null;
+      /** Cheapest Registrar Name */
+      cheapest_registrar_name: string | null;
+      /** Is Demo */
+      is_demo: boolean;
+    };
+    /** SearchResultSchema */
+    SearchResultSchema: {
+      /** Query */
+      query: string;
+      /** Normalized Query */
+      normalized_query: string;
+      /**
+       * Classification
+       * @enum {string}
+       */
+      classification: "full_domain" | "keyword" | "idea";
+      /** Exact Matches */
+      exact_matches: components["schemas"]["SearchCandidateSchema"][];
+      /** Variations */
+      variations: components["schemas"]["SearchCandidateSchema"][];
+      /** Catalog Matches */
+      catalog_matches: components["schemas"]["DomainFeedItemSchema"][];
+    };
+    /** ValidationError */
+    ValidationError: {
+      /** Location */
+      loc: (string | number)[];
+      /** Message */
+      msg: string;
+      /** Error Type */
+      type: string;
+      /** Input */
+      input?: unknown;
+      /** Context */
+      ctx?: Record<string, never>;
     };
   };
   responses: never;
@@ -180,6 +721,311 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["MetaResponse"];
+        };
+      };
+    };
+  };
+  list_domains_api_v1_domains_get: {
+    parameters: {
+      query?: {
+        tab?:
+          "todays_picks" | "top_rated" | "recently_added" | "short" | "budget";
+        q?: string | null;
+        industry?: string | null;
+        tld?: string | null;
+        reg_min?: number | string | null;
+        reg_max?: number | string | null;
+        renew_min?: number | string | null;
+        renew_max?: number | string | null;
+        length_min?: number | null;
+        length_max?: number | null;
+        min_score?: number | null;
+        word_count?: "any" | "1" | "2";
+        exclude_numbers?: boolean;
+        exclude_hyphens?: boolean;
+        pricing_tier?: "standard" | "premium" | "all";
+        registrar?: string | null;
+        recently_verified_hours?: number | null;
+        available_only?: boolean;
+        sort?:
+          | "score_desc"
+          | "reg_price_asc"
+          | "renew_price_asc"
+          | "three_year_asc"
+          | "length_asc"
+          | "recent_desc";
+        limit?: number;
+        cursor?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["FeedPageSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_domain_detail_api_v1_domains__name__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DomainDetailSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_domain_availability_api_v1_domains__name__availability_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AvailabilitySnapshotSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_domain_prices_api_v1_domains__name__prices_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["DomainPriceComparisonSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  search_domains_api_v1_search_get: {
+    parameters: {
+      query: {
+        q: string;
+        tld?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SearchResultSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_industries_api_v1_industries_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["IndustrySummarySchema"][];
+        };
+      };
+    };
+  };
+  get_industry_detail_api_v1_industries__slug__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["IndustryDetailSchema"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_catalog_stats_api_v1_stats_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["CatalogStatsSchema"];
+        };
+      };
+    };
+  };
+  list_registrars_api_v1_registrars_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RegistrarSchema"][];
+        };
+      };
+    };
+  };
+  list_extension_prices_api_v1_prices_extensions_get: {
+    parameters: {
+      query?: {
+        tld?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PriceComparisonSchema"][];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };

@@ -74,10 +74,1409 @@
           }
         }
       }
+    },
+    "/api/v1/domains": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "List Domains",
+        "operationId": "list_domains_api_v1_domains_get",
+        "parameters": [
+          {
+            "name": "tab",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "todays_picks",
+                "top_rated",
+                "recently_added",
+                "short",
+                "budget"
+              ],
+              "type": "string",
+              "default": "todays_picks",
+              "title": "Tab"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry"
+            }
+          },
+          {
+            "name": "tld",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tld"
+            }
+          },
+          {
+            "name": "reg_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reg Min"
+            }
+          },
+          {
+            "name": "reg_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reg Max"
+            }
+          },
+          {
+            "name": "renew_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Renew Min"
+            }
+          },
+          {
+            "name": "renew_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Renew Max"
+            }
+          },
+          {
+            "name": "length_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 63,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Length Min"
+            }
+          },
+          {
+            "name": "length_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 63,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Length Max"
+            }
+          },
+          {
+            "name": "min_score",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Score"
+            }
+          },
+          {
+            "name": "word_count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": ["any", "1", "2"],
+              "type": "string",
+              "default": "any",
+              "title": "Word Count"
+            }
+          },
+          {
+            "name": "exclude_numbers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Exclude Numbers"
+            }
+          },
+          {
+            "name": "exclude_hyphens",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Exclude Hyphens"
+            }
+          },
+          {
+            "name": "pricing_tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": ["standard", "premium", "all"],
+              "type": "string",
+              "default": "standard",
+              "title": "Pricing Tier"
+            }
+          },
+          {
+            "name": "registrar",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Registrar"
+            }
+          },
+          {
+            "name": "recently_verified_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 720,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Recently Verified Hours"
+            }
+          },
+          {
+            "name": "available_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Available Only"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "score_desc",
+                "reg_price_asc",
+                "renew_price_asc",
+                "three_year_asc",
+                "length_asc",
+                "recent_desc"
+              ],
+              "type": "string",
+              "default": "score_desc",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 25,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedPageSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/domains/{name}": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "Get Domain Detail",
+        "operationId": "get_domain_detail_api_v1_domains__name__get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainDetailSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/domains/{name}/availability": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "Get Domain Availability",
+        "operationId": "get_domain_availability_api_v1_domains__name__availability_get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilitySnapshotSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/domains/{name}/prices": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "Get Domain Prices",
+        "operationId": "get_domain_prices_api_v1_domains__name__prices_get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainPriceComparisonSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "Search Domains",
+        "operationId": "search_domains_api_v1_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "tld",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tld"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResultSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/industries": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "List Industries",
+        "operationId": "list_industries_api_v1_industries_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/IndustrySummarySchema"
+                  },
+                  "type": "array",
+                  "title": "Response List Industries Api V1 Industries Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/industries/{slug}": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "Get Industry Detail",
+        "operationId": "get_industry_detail_api_v1_industries__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndustryDetailSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats": {
+      "get": {
+        "tags": ["domains"],
+        "summary": "Get Catalog Stats",
+        "operationId": "get_catalog_stats_api_v1_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStatsSchema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/registrars": {
+      "get": {
+        "tags": ["pricing"],
+        "summary": "List Registrars",
+        "operationId": "list_registrars_api_v1_registrars_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RegistrarSchema"
+                  },
+                  "type": "array",
+                  "title": "Response List Registrars Api V1 Registrars Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prices/extensions": {
+      "get": {
+        "tags": ["pricing"],
+        "summary": "List Extension Prices",
+        "operationId": "list_extension_prices_api_v1_prices_extensions_get",
+        "parameters": [
+          {
+            "name": "tld",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tld"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PriceComparisonSchema"
+                  },
+                  "title": "Response List Extension Prices Api V1 Prices Extensions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AvailabilitySnapshotSchema": {
+        "properties": {
+          "domain_name": {
+            "type": "string",
+            "title": "Domain Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["available", "taken", "premium", "unknown", "unverified"],
+            "title": "Status"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "checked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked At"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "domain_name",
+          "status",
+          "source",
+          "checked_at",
+          "is_demo"
+        ],
+        "title": "AvailabilitySnapshotSchema"
+      },
+      "CatalogStatsSchema": {
+        "properties": {
+          "available_domains": {
+            "type": "integer",
+            "title": "Available Domains"
+          },
+          "industries_covered": {
+            "type": "integer",
+            "title": "Industries Covered"
+          },
+          "registrars_compared": {
+            "type": "integer",
+            "title": "Registrars Compared"
+          },
+          "last_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Updated At"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available_domains",
+          "industries_covered",
+          "registrars_compared",
+          "last_updated_at",
+          "is_demo"
+        ],
+        "title": "CatalogStatsSchema"
+      },
+      "DomainDetailSchema": {
+        "properties": {
+          "domain": {
+            "$ref": "#/components/schemas/DomainFeedItemSchema"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "pronunciation_guide": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pronunciation Guide"
+          },
+          "use_cases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Use Cases"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keywords"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DomainScoreSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "price_comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DomainPriceComparisonSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "similar_domains": {
+            "items": {
+              "$ref": "#/components/schemas/DomainFeedItemSchema"
+            },
+            "type": "array",
+            "title": "Similar Domains"
+          }
+        },
+        "type": "object",
+        "required": [
+          "domain",
+          "summary",
+          "pronunciation_guide",
+          "use_cases",
+          "keywords",
+          "score",
+          "price_comparison",
+          "similar_domains"
+        ],
+        "title": "DomainDetailSchema"
+      },
+      "DomainFeedItemSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sld": {
+            "type": "string",
+            "title": "Sld"
+          },
+          "tld": {
+            "type": "string",
+            "title": "Tld"
+          },
+          "length": {
+            "type": "integer",
+            "title": "Length"
+          },
+          "word_count": {
+            "type": "integer",
+            "title": "Word Count"
+          },
+          "has_numbers": {
+            "type": "boolean",
+            "title": "Has Numbers"
+          },
+          "has_hyphens": {
+            "type": "boolean",
+            "title": "Has Hyphens"
+          },
+          "industries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "industry_slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Industry Slugs"
+          },
+          "score_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Total"
+          },
+          "score_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Label"
+          },
+          "availability_status": {
+            "type": "string",
+            "enum": ["available", "taken", "premium", "unknown", "unverified"],
+            "title": "Availability Status"
+          },
+          "availability_checked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability Checked At"
+          },
+          "availability_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability Source"
+          },
+          "best_reg_price_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Reg Price Usd"
+          },
+          "best_renew_price_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Renew Price Usd"
+          },
+          "best_three_year_cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Three Year Cost Usd"
+          },
+          "cheapest_registrar_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Registrar Slug"
+          },
+          "cheapest_registrar_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Registrar Name"
+          },
+          "is_premium": {
+            "type": "boolean",
+            "title": "Is Premium"
+          },
+          "is_featured": {
+            "type": "boolean",
+            "title": "Is Featured"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "sld",
+          "tld",
+          "length",
+          "word_count",
+          "has_numbers",
+          "has_hyphens",
+          "industries",
+          "industry_slugs",
+          "score_total",
+          "score_label",
+          "availability_status",
+          "availability_checked_at",
+          "availability_source",
+          "best_reg_price_usd",
+          "best_renew_price_usd",
+          "best_three_year_cost_usd",
+          "cheapest_registrar_slug",
+          "cheapest_registrar_name",
+          "is_premium",
+          "is_featured",
+          "is_demo",
+          "created_at"
+        ],
+        "title": "DomainFeedItemSchema"
+      },
+      "DomainPriceComparisonSchema": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/DomainRegistrarQuoteSchema"
+            },
+            "type": "array",
+            "title": "Quotes"
+          },
+          "cheapest_reg_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Reg Slug"
+          },
+          "cheapest_renew_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Renew Slug"
+          },
+          "best_three_year_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Three Year Slug"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target",
+          "currency",
+          "quotes",
+          "cheapest_reg_slug",
+          "cheapest_renew_slug",
+          "best_three_year_slug"
+        ],
+        "title": "DomainPriceComparisonSchema"
+      },
+      "DomainRegistrarQuoteSchema": {
+        "properties": {
+          "registrar_slug": {
+            "type": "string",
+            "title": "Registrar Slug"
+          },
+          "registrar_name": {
+            "type": "string",
+            "title": "Registrar Name"
+          },
+          "tld": {
+            "type": "string",
+            "title": "Tld"
+          },
+          "registration_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registration Price"
+          },
+          "renewal_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Renewal Price"
+          },
+          "transfer_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Price"
+          },
+          "three_year_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Three Year Cost"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "min_years": {
+            "type": "integer",
+            "title": "Min Years"
+          },
+          "is_premium": {
+            "type": "boolean",
+            "title": "Is Premium"
+          },
+          "is_promo": {
+            "type": "boolean",
+            "title": "Is Promo"
+          },
+          "promo_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Note"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "registrar_slug",
+          "registrar_name",
+          "tld",
+          "registration_price",
+          "renewal_price",
+          "transfer_price",
+          "three_year_cost",
+          "currency",
+          "min_years",
+          "is_premium",
+          "is_promo",
+          "promo_note",
+          "features",
+          "source",
+          "updated_at",
+          "is_demo"
+        ],
+        "title": "DomainRegistrarQuoteSchema"
+      },
+      "DomainScoreSchema": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "weights_version": {
+            "type": "string",
+            "title": "Weights Version"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version"
+          },
+          "trend_active": {
+            "type": "boolean",
+            "title": "Trend Active"
+          },
+          "factors": {
+            "items": {
+              "$ref": "#/components/schemas/FactorScoreSchema"
+            },
+            "type": "array",
+            "title": "Factors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "label",
+          "weights_version",
+          "model",
+          "prompt_version",
+          "trend_active",
+          "factors"
+        ],
+        "title": "DomainScoreSchema"
+      },
+      "FactorScoreSchema": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "raw_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Score"
+          },
+          "base_weight": {
+            "type": "integer",
+            "title": "Base Weight"
+          },
+          "effective_weight": {
+            "type": "number",
+            "title": "Effective Weight"
+          },
+          "weighted_contribution": {
+            "type": "number",
+            "title": "Weighted Contribution"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "raw_score",
+          "base_weight",
+          "effective_weight",
+          "weighted_contribution",
+          "method"
+        ],
+        "title": "FactorScoreSchema"
+      },
+      "FeedPageSchema": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DomainFeedItemSchema"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          }
+        },
+        "type": "object",
+        "required": ["items", "next_cursor", "has_more", "limit"],
+        "title": "FeedPageSchema"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -89,6 +1488,120 @@
         "type": "object",
         "required": ["status"],
         "title": "HealthResponse"
+      },
+      "IndustryDetailSchema": {
+        "properties": {
+          "industry": {
+            "$ref": "#/components/schemas/IndustrySummarySchema"
+          },
+          "top_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Top Keywords"
+          },
+          "relevant_extensions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relevant Extensions"
+          },
+          "related_industries": {
+            "items": {
+              "$ref": "#/components/schemas/IndustrySummarySchema"
+            },
+            "type": "array",
+            "title": "Related Industries"
+          },
+          "top_domains": {
+            "items": {
+              "$ref": "#/components/schemas/DomainFeedItemSchema"
+            },
+            "type": "array",
+            "title": "Top Domains"
+          },
+          "newest_domains": {
+            "items": {
+              "$ref": "#/components/schemas/DomainFeedItemSchema"
+            },
+            "type": "array",
+            "title": "Newest Domains"
+          },
+          "short_domains": {
+            "items": {
+              "$ref": "#/components/schemas/DomainFeedItemSchema"
+            },
+            "type": "array",
+            "title": "Short Domains"
+          },
+          "affordable_domains": {
+            "items": {
+              "$ref": "#/components/schemas/DomainFeedItemSchema"
+            },
+            "type": "array",
+            "title": "Affordable Domains"
+          }
+        },
+        "type": "object",
+        "required": [
+          "industry",
+          "top_keywords",
+          "relevant_extensions",
+          "related_industries",
+          "top_domains",
+          "newest_domains",
+          "short_domains",
+          "affordable_domains"
+        ],
+        "title": "IndustryDetailSchema"
+      },
+      "IndustrySummarySchema": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "verified_domain_count": {
+            "type": "integer",
+            "title": "Verified Domain Count"
+          },
+          "min_index_domains": {
+            "type": "integer",
+            "title": "Min Index Domains"
+          },
+          "last_verified_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "description",
+          "verified_domain_count",
+          "min_index_domains",
+          "last_verified_at"
+        ],
+        "title": "IndustrySummarySchema"
       },
       "MetaResponse": {
         "properties": {
@@ -132,6 +1645,68 @@
         ],
         "title": "MetaResponse"
       },
+      "PriceComparisonSchema": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/RegistrarQuoteSchema"
+            },
+            "type": "array",
+            "title": "Quotes"
+          },
+          "cheapest_reg_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Reg Slug"
+          },
+          "cheapest_renew_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Renew Slug"
+          },
+          "best_three_year_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Three Year Slug"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target",
+          "currency",
+          "quotes",
+          "cheapest_reg_slug",
+          "cheapest_renew_slug",
+          "best_three_year_slug"
+        ],
+        "title": "PriceComparisonSchema"
+      },
       "ReadinessResponse": {
         "properties": {
           "status": {
@@ -151,6 +1726,364 @@
         "type": "object",
         "required": ["status", "checks"],
         "title": "ReadinessResponse"
+      },
+      "RegistrarQuoteSchema": {
+        "properties": {
+          "registrar_slug": {
+            "type": "string",
+            "title": "Registrar Slug"
+          },
+          "registrar_name": {
+            "type": "string",
+            "title": "Registrar Name"
+          },
+          "tld": {
+            "type": "string",
+            "title": "Tld"
+          },
+          "registration_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registration Price"
+          },
+          "renewal_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Renewal Price"
+          },
+          "transfer_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer Price"
+          },
+          "three_year_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Three Year Cost"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "min_years": {
+            "type": "integer",
+            "title": "Min Years"
+          },
+          "is_premium": {
+            "type": "boolean",
+            "title": "Is Premium"
+          },
+          "is_promo": {
+            "type": "boolean",
+            "title": "Is Promo"
+          },
+          "promo_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Note"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "registrar_slug",
+          "registrar_name",
+          "tld",
+          "registration_price",
+          "renewal_price",
+          "transfer_price",
+          "three_year_cost",
+          "currency",
+          "min_years",
+          "is_premium",
+          "is_promo",
+          "promo_note",
+          "features",
+          "source",
+          "updated_at",
+          "is_demo"
+        ],
+        "title": "RegistrarQuoteSchema"
+      },
+      "RegistrarSchema": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "website_url": {
+            "type": "string",
+            "title": "Website Url"
+          },
+          "pricing_source_label": {
+            "type": "string",
+            "title": "Pricing Source Label"
+          },
+          "supported_tlds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Tlds"
+          },
+          "verified_features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Verified Features"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "website_url",
+          "pricing_source_label",
+          "supported_tlds",
+          "verified_features",
+          "is_demo",
+          "active"
+        ],
+        "title": "RegistrarSchema"
+      },
+      "SearchCandidateSchema": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sld": {
+            "type": "string",
+            "title": "Sld"
+          },
+          "tld": {
+            "type": "string",
+            "title": "Tld"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["available", "taken", "premium", "unknown", "unverified"],
+            "title": "Status"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "checked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked At"
+          },
+          "in_catalog": {
+            "type": "boolean",
+            "title": "In Catalog"
+          },
+          "score_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Total"
+          },
+          "best_reg_price_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Reg Price Usd"
+          },
+          "cheapest_registrar_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Registrar Name"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "sld",
+          "tld",
+          "status",
+          "source",
+          "checked_at",
+          "in_catalog",
+          "score_total",
+          "best_reg_price_usd",
+          "cheapest_registrar_name",
+          "is_demo"
+        ],
+        "title": "SearchCandidateSchema"
+      },
+      "SearchResultSchema": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "normalized_query": {
+            "type": "string",
+            "title": "Normalized Query"
+          },
+          "classification": {
+            "type": "string",
+            "enum": ["full_domain", "keyword", "idea"],
+            "title": "Classification"
+          },
+          "exact_matches": {
+            "items": {
+              "$ref": "#/components/schemas/SearchCandidateSchema"
+            },
+            "type": "array",
+            "title": "Exact Matches"
+          },
+          "variations": {
+            "items": {
+              "$ref": "#/components/schemas/SearchCandidateSchema"
+            },
+            "type": "array",
+            "title": "Variations"
+          },
+          "catalog_matches": {
+            "items": {
+              "$ref": "#/components/schemas/DomainFeedItemSchema"
+            },
+            "type": "array",
+            "title": "Catalog Matches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "normalized_query",
+          "classification",
+          "exact_matches",
+          "variations",
+          "catalog_matches"
+        ],
+        "title": "SearchResultSchema"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
       }
     }
   }

@@ -10,6 +10,27 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.infrastructure.db import Base
 from app.infrastructure.settings import get_settings
+from app.modules.affiliates.adapters.models import AffiliateLinkModel  # noqa: F401
+from app.modules.domains.adapters.models import (  # noqa: F401
+    DomainAvailabilityCheckModel,
+    DomainAvailabilityModel,
+    DomainIndustryModel,
+    DomainModel,
+    ExtensionModel,
+    IndustryModel,
+    KeywordModel,
+)
+from app.modules.pricing.adapters.models import (  # noqa: F401
+    CurrencyRateModel,
+    DomainPriceModel,
+    PriceHistoryModel,
+    RegistrarModel,
+    RegistrarPriceModel,
+)
+from app.modules.scoring.adapters.models import (  # noqa: F401
+    DomainScoreModel,
+    ScoringWeightSetModel,
+)
 
 config = context.config
 if config.config_file_name is not None:
